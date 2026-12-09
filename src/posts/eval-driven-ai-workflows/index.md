@@ -4,7 +4,7 @@ description: '從 Stanford 的 AI Agent 最佳化講座出發，探討如何透�
 slug: 'eval-driven-ai-workflows'
 date: '2026-12-10'
 drafted: false
-featured: false
+featured: true
 topic: 'artificial-intelligence'
 tags: ['ai-agent', 'agentic-workflow', 'prompt-engineering', 'ai-evaluation']
 authors: ['neil-tsai', 'chatgpt']

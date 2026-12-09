@@ -4,7 +4,7 @@ description: 'Agent 加快了 PR 產出，也讓 Code Review 成瓶頸。本文�
 slug: 'agent-code-review-workflow'
 date: '2026-10-12'
 drafted: false
-featured: true
+featured: false
 topic: 'artificial-intelligence'
 tags: ['ai-agent', 'agentic-workflow', 'code-review', 'software-engineering', 'software-testing']
 authors: ['neil-tsai', 'chatgpt']
