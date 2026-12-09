@@ -413,5 +413,10 @@
         "name": "工程文化",
         "slug": "engineering-culture",
         "aliases": []
+    },
+    {
+        "name": "AI 評估",
+        "slug": "ai-evaluation",
+        "aliases": []
     }
 ]
