@@ -88,6 +88,6 @@ class Singleton {
 
 💭 [What Is a Singleton?](https://medium.com/better-programming/what-is-a-singleton-2dc38ca08e92)
 
-💭 [What is so bad about singletons? [closed]](https://stackoverflow.com/questions/137975/what-are-drawbacks-or-disadvantages-of-singleton-pattern)
+💭 [What is so bad about singletons? \[closed\]](https://stackoverflow.com/questions/137975/what-are-drawbacks-or-disadvantages-of-singleton-pattern)
 
 💭 [When Singleton Becomes an Anti-Pattern](https://dzone.com/articles/singleton-anti-pattern)

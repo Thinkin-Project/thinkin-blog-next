@@ -138,19 +138,19 @@ finally
 #### 隱含式 TLS，要求安全連線
 
 ```powershell
-.\\Rnwood.Smtp4dev.exe --smtpport=465 --tlsmode=ImplicitTls --secureconnectionrequired
+.\Rnwood.Smtp4dev.exe --smtpport=465 --tlsmode=ImplicitTls --secureconnectionrequired
 ```
 
 #### STARTTLS，要求安全連線
 
 ```powershell
-.\\Rnwood.Smtp4dev.exe --smtpport=587 --tlsmode=StartTls --secureconnectionrequired
+.\Rnwood.Smtp4dev.exe --smtpport=587 --tlsmode=StartTls --secureconnectionrequired
 ```
 
 #### 不提供 TLS
 
 ```powershell
-.\\Rnwood.Smtp4dev.exe --smtpport=25 --tlsmode=None
+.\Rnwood.Smtp4dev.exe --smtpport=25 --tlsmode=None
 ```
 
 上述是三次獨立啟動，不要一次全部執行。這次使用的網頁介面為 `http://localhost:5000`；實際位址請以啟動輸出為準。
@@ -164,7 +164,7 @@ finally
 這次使用的 Windows 安裝把憑證放在 `%APPDATA%\smtp4dev\`，並將公開憑證匯入目前使用者的信任存放區：
 
 ```powershell
-Import-Certificate -FilePath "$env:APPDATA\\smtp4dev\\selfsigned-certificate.cer" -CertStoreLocation Cert:\\CurrentUser\\Root
+Import-Certificate -FilePath "$env:APPDATA\smtp4dev\selfsigned-certificate.cer" -CertStoreLocation Cert:\CurrentUser\Root
 ```
 
 憑證位置請依實際安裝方式與啟動輸出確認。匯入信任只需要 `.cer`；含私鑰的 `.pfx` 不需要匯入，也不應放進版本控制或文章附件。

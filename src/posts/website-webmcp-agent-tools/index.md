@@ -399,4 +399,4 @@ WebMCP:
 
 💭 [WebMCP：當網站不再需要被「看」，而是被「呼叫」](https://www.oao.tw/ai-knowledge/webmcp)
 
-💭 [[前端開發] WebMCP 介紹與實作：讓 AI Agent 無縫操作你的網頁](https://yishiashia.github.io/posts/webmcp-introduction)
+💭 [\[前端開發\] WebMCP 介紹與實作：讓 AI Agent 無縫操作你的網頁](https://yishiashia.github.io/posts/webmcp-introduction)

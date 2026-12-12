@@ -2,127 +2,97 @@ import adapter from '@sveltejs/adapter-auto';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import tailwindcss from '@tailwindcss/vite';
-import { escapeSvelte, mdsvex } from 'mdsvex';
-import mdsvexRelativeImages from 'mdsvex-relative-images';
-import rehypeSlug from 'rehype-slug';
-import remarkToc from 'remark-toc';
+import { type MdsvexOptions, mdsvex } from 'mdsvex';
 import { createHighlighter } from 'shiki';
 import { defineConfig } from 'vite';
 
-// 快取 highlighter 實例的 Promise，避免並行處理時多次建立
-let highlighterPromise;
+type ParsePlugin = NonNullable<MdsvexOptions['parse_plugins']>[number];
+type NodeView = Parameters<NonNullable<ParsePlugin['document']>>[0];
 
-/** @type {import('mdsvex').MdsvexOptions} */ const mdsvexOptions = {
-    extensions: ['.md'],
-    rehypePlugins: [rehypeSlug],
-    remarkPlugins: [
-        mdsvexRelativeImages,
-        remarkToc,
-        // 自定義插件處理圖片優化 (Lazy Loading & Zoomable class)
-        () => {
-            return (tree) => {
-                const visit = (node) => {
-                    if (node.type === 'image') {
-                        node.data = node.data || {};
-                        node.data.hProperties = node.data.hProperties || {};
-                        node.data.hProperties.loading = 'lazy';
-                        node.data.hProperties.decoding = 'async';
+// mdsvex 的 highlighter 必須是同步函式，因此在此先建立好
+const highlighter = await createHighlighter({
+    themes: ['github-dark', 'github-light'],
+    langs: [
+        'javascript',
+        'typescript',
+        'svelte',
+        'css',
+        'html',
+        'json',
+        'bash',
+        'markdown',
+        'csharp',
+        'powershell',
+        'yaml',
+        'toml'
+    ]
+});
 
-                        // 添加識別用的 class，方便後續燈箱攔截
-                        node.data.hProperties.class = 'zoomable-image';
-                    }
-
-                    if (node.children) node.children.forEach(visit);
-                };
-
-                visit(tree);
-            };
-        },
-
-        // 自定義插件處理外部連結 (http/https 一律以新分頁開啟)
-        () => {
-            return (tree) => {
-                const visit = (node) => {
-                    if (node.type === 'link' && /^https?:\/\//i.test(node.url)) {
-                        node.data = node.data || {};
-                        node.data.hProperties = node.data.hProperties || {};
-                        node.data.hProperties.target = '_blank';
-                        node.data.hProperties.rel = 'noopener noreferrer';
-                    }
-
-                    if (node.children) node.children.forEach(visit);
-                };
-
-                visit(tree);
-            };
-        },
-
-        // 自定義插件計算閱讀時間
-        () => {
-            return (tree, { data }) => {
-                // 註：在 svelte.config.js 中 import 外部套件有時會有問題
-                // 這裡透過遍歷 tree 來提取純文字進而計算閱讀時間
-                let text = '';
-
-                const visit = (node) => {
-                    if (node.type === 'text') text += node.value;
-                    if (node.children) node.children.forEach(visit);
-                };
-
-                visit(tree);
-
-                // 計算閱讀時間 (簡單實作)
-                const chineseCount = (text.match(/[\u4e00-\u9fa5]/g) || []).length;
-
-                const englishCount = text.split(/\s+/).filter((w) => w.length > 0).length;
-                const readingTime = Math.ceil(chineseCount / 300 + englishCount / 200);
-
-                data.fm = data.fm || {};
-                data.fm.readingTime = readingTime > 0 ? readingTime : 1;
+// 圖片優化 (Lazy Loading & Zoomable class) 與外部連結 (以新分頁開啟)
+const elementAttributes: ParsePlugin = {
+    name: 'element_attributes',
+    image: {
+        parse(node) {
+            node.attrs.loading = 'lazy';
+            node.attrs.decoding = 'async';
+            // 添加識別用的 class，方便後續燈箱攔截
+            node.attrs.class = 'zoomable-image';
+        }
+    },
+    link: {
+        parse(node) {
+            return () => {
+                if (/^https?:\/\//i.test(node.href ?? '')) {
+                    node.attrs.target = '_blank';
+                    node.attrs.rel = 'noopener noreferrer';
+                }
             };
         }
-    ],
-    highlight: {
-        highlighter: async (code, lang = 'text') => {
-            if (!highlighterPromise) {
-                highlighterPromise = createHighlighter({
-                    themes: ['github-dark', 'github-light'],
-                    langs: [
-                        'javascript',
-                        'typescript',
-                        'svelte',
-                        'css',
-                        'html',
-                        'json',
-                        'bash',
-                        'markdown',
-                        'csharp',
-                        'powershell',
-                        'yaml',
-                        'toml'
-                    ]
-                });
-            }
+    }
+};
 
-            const highlighter = await highlighterPromise;
-            const html = highlighter.codeToHtml(code, {
-                lang,
-                themes: { light: 'github-light', dark: 'github-dark' }
-            });
+const collectText = (node: NodeView): string => {
+    if (node.type === 'text') return node.text_content;
 
-            return `{@html \`${escapeSvelte(html)}\`}`;
-        }
+    let text = '';
+    for (let child = node.first_child; child; child = child.next) text += collectText(child);
+
+    return text;
+};
+
+// 計算閱讀時間，結果由 `plugin_data.reading_time.minutes` 取得
+const readingTime: ParsePlugin = {
+    name: 'reading_time',
+    document(root, ctx) {
+        const text = collectText(root);
+        const chineseCount = (text.match(/[一-龥]/g) || []).length;
+        const englishCount = text.split(/\s+/).filter((w) => w.length > 0).length;
+
+        ctx.set('minutes', Math.max(1, Math.ceil(chineseCount / 300 + englishCount / 200)));
     }
 };
 
 export default defineConfig({
     plugins: [
         tailwindcss(),
+        mdsvex({
+            extensions: ['.md'],
+            heading_ids: true,
+            smart_punctuation: true,
+            parse_plugins: [elementAttributes, readingTime],
+            highlight: (code, { lang, inline }) =>
+                inline
+                    ? null
+                    : highlighter.codeToHtml(code, {
+                          lang: lang || 'text',
+                          themes: { light: 'github-light', dark: 'github-dark' }
+                      })
+        }),
         sveltekit({
             extensions: ['.svelte', '.md'],
             // Consult https://svelte.dev/docs/kit/integrations
             // for more information about preprocessors
-            preprocess: [mdsvex(mdsvexOptions), vitePreprocess()],
+            preprocess: [vitePreprocess()],
 
             // adapter-auto only supports some environments, see https://svelte.dev/docs/kit/adapter-auto for a list.
             // If your environment is not supported, or you settled on a specific environment, switch out the adapter.

@@ -276,7 +276,7 @@ Extension Method 也蠻值得討論的，不過微軟官方文件已經寫得蠻
 
 💭 [利用 Swift 5.1 新功能實作 Fluent Interface 讓程式碼更易讀流暢！](https://www.appcoda.com.tw/fluent-interface/)
 
-💭 [[.NET] Fluent Interface: 實作 Method Chaining 又不會有耦合性的作法](https://dotblogs.com.tw/regionbbs/2012/01/12/fluent_interface_in_net)
+💭 [\[.NET\] Fluent Interface: 實作 Method Chaining 又不會有耦合性的作法](https://dotblogs.com.tw/regionbbs/2012/01/12/fluent_interface_in_net)
 
 ## 結尾
 

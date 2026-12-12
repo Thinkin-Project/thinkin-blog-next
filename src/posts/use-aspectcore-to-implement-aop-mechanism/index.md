@@ -116,23 +116,23 @@ public class ServiceAopAttribute : AbstractInterceptorAttribute
 
    **常用代理規則**設定：
 
-   - 全域會被代理：  
+   - 全域會被代理：\
     `config.Interceptors.AddTyped<ServiceAopAttribute>();`
-   - 後綴為 Service 會被代理：  
+   - 後綴為 Service 會被代理：\
     `config.Interceptors.AddTyped<ServiceAopAttribute>(Predicates.ForService("*Service"));`
-   - 前綴為 Execute 的方法會被代理：  
+   - 前綴為 Execute 的方法會被代理：\
     `config.Interceptors.AddTyped<ServiceAopAttribute>(Predicates.ForMethod("Execute*"));`
-   - App1 命名空間下的 Service 不會被代理：  
+   - App1 命名空間下的 Service 不會被代理：\
     `config.NonAspectPredicates.AddNamespace("App1");`
-   - 最後一層為 App1 的命名空間下的 Service 不會被代理：  
+   - 最後一層為 App1 的命名空間下的 Service 不會被代理：\
     `config.NonAspectPredicates.AddNamespace(".App1");`
-   - ICustomService 不會被代理：  
+   - ICustomService 不會被代理：\
     `config.NonAspectPredicates.AddService("ICustomService");`
-   - 後綴為 Service 不會被代理：  
+   - 後綴為 Service 不會被代理：\
     `config.NonAspectPredicates.AddService("Service");`
-   - 命名為 Query 的方法不會被代理：  
+   - 命名為 Query 的方法不會被代理：\
     `config.NonAspectPredicates.AddMethod("Query");`
-   - 後綴為 Query 的方法不會被代理：  
+   - 後綴為 Query 的方法不會被代理：\
     `config.NonAspectPredicates.AddMethod("*Query");`
 
    ❗️ AspectCore 也提供 `NonAspectAttribute` 來使得 Service 或 Method **不會**被代理：

@@ -23,6 +23,7 @@ export const load: PageLoad = async ({ params, data }) => {
         const post = (await postLoader()) as {
             default: Component;
             metadata: ArticleMeta;
+            plugin_data?: { reading_time?: { minutes: number } };
         };
         const rawContent = { default: await rawContentLoader() };
 
@@ -88,6 +89,7 @@ export const load: PageLoad = async ({ params, data }) => {
             content: post.default,
             meta: {
                 ...post.metadata,
+                readingTime: post.plugin_data?.reading_time?.minutes,
                 ogImage: ogImageUrl
             },
             headings,

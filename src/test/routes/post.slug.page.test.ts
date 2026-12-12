@@ -33,6 +33,7 @@ describe('post slug page load', () => {
     it('loads markdown content and extracts h2/h3 headings', async () => {
         vi.doMock('/src/posts/why-program-needs-unit-testing/index.md', () => ({
             default: () => 'mock component',
+            plugin_data: { reading_time: { minutes: 3 } },
             metadata: {
                 title: 'Unit Post',
                 description: 'desc',
@@ -58,6 +59,7 @@ describe('post slug page load', () => {
         } as PostSlugLoadInput);
 
         expect(result.meta.ogImage).toBe('./missing-image.png');
+        expect(result.meta.readingTime).toBe(3);
         expect(result.headings).toEqual([
             { level: 2, title: 'Hello World', slug: 'hello-world' },
             { level: 3, title: '中文 測試!', slug: '中文-測試' }
@@ -80,6 +82,7 @@ describe('post slug page load', () => {
     it('maps relative ogImage to resolved asset url when image exists', async () => {
         vi.doMock('/src/posts/why-program-needs-unit-testing/index.md', () => ({
             default: () => 'mock component',
+            plugin_data: { reading_time: { minutes: 3 } },
             metadata: {
                 title: 'Unit Post',
                 description: 'desc',
@@ -111,6 +114,7 @@ describe('post slug page load', () => {
     it('keeps ogImage untouched when it is not a relative dot-prefixed path', async () => {
         vi.doMock('/src/posts/why-program-needs-unit-testing/index.md', () => ({
             default: () => 'mock component',
+            plugin_data: { reading_time: { minutes: 3 } },
             metadata: {
                 title: 'Unit Post',
                 description: 'desc',
@@ -140,6 +144,7 @@ describe('post slug page load', () => {
     it('keeps ogImage as-is when relative path does not start with ./', async () => {
         vi.doMock('/src/posts/why-program-needs-unit-testing/index.md', () => ({
             default: () => 'mock component',
+            plugin_data: { reading_time: { minutes: 3 } },
             metadata: {
                 title: 'Unit Post',
                 description: 'desc',

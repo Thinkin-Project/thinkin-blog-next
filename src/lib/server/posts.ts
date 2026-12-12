@@ -13,6 +13,8 @@ type RawPostLoaderMap = Record<string, () => Promise<string>>;
 export type ProcessPostEntryResult =
     { path: string; post: ArticleMeta } | { path: string; error: unknown };
 
+type PostModule = typeof import('*.md');
+
 const rawPostLoaders = import.meta.glob('/src/posts/*/index.md', {
     query: '?raw',
     import: 'default'
@@ -85,7 +87,8 @@ export async function processPostEntry(
             }
         }
 
-        const post = { ...metadata, ogImage, slug } as ArticleMeta;
+        const readingTime = (file as PostModule).plugin_data?.reading_time?.minutes;
+        const post = { ...metadata, readingTime, ogImage, slug } as ArticleMeta;
         return { path, post };
     } catch (error) {
         return { path, error };

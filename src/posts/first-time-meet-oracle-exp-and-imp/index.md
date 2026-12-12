@@ -23,7 +23,7 @@ authors: ['neil-tsai']
 
 ## Oracle Original Export and Import
 
-> This chapter describes how to use the original Export and Import utilities, invoked with the `exp` and `imp` command, respectively. These are called the original Export and Import utilities to differentiate them from the Oracle Data Pump Export and Import utilities available as of Oracle Database 10g. The Data Pump Export and Import utilities are invoked with the `expdp` and `impdp` commands, respectively.  
+> This chapter describes how to use the original Export and Import utilities, invoked with the `exp` and `imp` command, respectively. These are called the original Export and Import utilities to differentiate them from the Oracle Data Pump Export and Import utilities available as of Oracle Database 10g. The Data Pump Export and Import utilities are invoked with the `expdp` and `impdp` commands, respectively.\
 > [Oracle Docs – Original Export and Import](https://docs.oracle.com/cd/B28359_01/server.111/b28319/exp_imp.htm#g1070082)
 
 引述一段從 Oracle 官方文件對於 **Original Export and Import** 的描述，其中提到使用 **exp** 及 **imp** 指令的均意指為 Original Export and Import，而後於 Oracle Database 10g 推出的 **Data Pump Export and Import** 則是使用 **expdp** 及 **impdp** 等指令，文末會在對比這兩者差異可能有哪些，往下看吧！
