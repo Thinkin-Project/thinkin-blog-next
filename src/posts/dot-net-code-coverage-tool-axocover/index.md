@@ -223,4 +223,4 @@ AxoCover 是小弟最近在使用的**程式碼涵蓋率分析工具**，因為�
 
 ## 參考
 
-💭 [[VisualStudio] .NET 分析測試代碼覆蓋率 AxoCover](https://marcus116.blogspot.com/2019/03/visualstudio-net-axocover.html)
+💭 [\[VisualStudio\] .NET 分析測試代碼覆蓋率 AxoCover](https://marcus116.blogspot.com/2019/03/visualstudio-net-axocover.html)

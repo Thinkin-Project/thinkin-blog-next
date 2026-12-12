@@ -75,7 +75,7 @@ authors: ['neil-tsai']
    ![cmd-powershell-7](./images/cmd-powershell-7.jpg)
 3. 新增 `Microsoft.PowerShell_profile.ps1` 至第二點提到之位置 `C:\Users\UserName\Documents\WindowsPowerShell` 底下
    ![cmd-powershell-8](./images/cmd-powershell-8.jpg)
-4. `Microsoft.PowerShell_profile.ps1` 內容如下：  
+4. `Microsoft.PowerShell_profile.ps1` 內容如下：\
    _$OutputEncoding = [console]::InputEncoding = [console]::OutputEncoding = [Text.UTF8Encoding]::UTF8_
    ![cmd-powershell-10](./images/cmd-powershell-10.jpg)
 

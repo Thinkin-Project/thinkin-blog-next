@@ -154,7 +154,7 @@ $PROFILE
 若希望 Herdr 固定使用 PowerShell 7，可編輯：
 
 ```text
-%APPDATA%\\herdr\\config.toml
+%APPDATA%\herdr\config.toml
 ```
 
 加入：

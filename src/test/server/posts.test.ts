@@ -126,6 +126,24 @@ describe('posts server module', () => {
         }
     });
 
+    it('takes reading time from mdsvex plugin data', async () => {
+        const postsModule = await import('../../lib/server/posts');
+
+        const result = await postsModule.processPostEntry(
+            '/src/posts/sample-post/index.md',
+            async () => ({
+                metadata: makePost({ slug: 'sample-post' }),
+                plugin_data: { reading_time: { minutes: 7 } }
+            }),
+            {}
+        );
+
+        expect('post' in result).toBe(true);
+        if ('post' in result) {
+            expect(result.post.readingTime).toBe(7);
+        }
+    });
+
     it('processes post entry and resolves relative ogImage via image loader', async () => {
         const postsModule = await import('../../lib/server/posts');
 

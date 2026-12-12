@@ -141,6 +141,11 @@
         @apply cursor-zoom-in hover:scale-[1.02] hover:shadow-2xl hover:brightness-105;
     }
 
+    /* mdsvex 會以 p 包住 <center> 內的文字，移除其段落間距 */
+    .prose center > p {
+        @apply my-0;
+    }
+
     /* 確保圖片下方間距正常 */
     .prose figure {
         @apply my-8;

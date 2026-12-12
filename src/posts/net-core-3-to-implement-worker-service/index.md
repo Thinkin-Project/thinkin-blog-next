@@ -201,7 +201,7 @@ dotnet add package Microsoft.Extensions.Hosting.Systemd
 
 💭 [WHAT ARE .NET WORKER SERVICES?](https://www.stevejgordon.co.uk/what-are-dotnet-worker-services)
 
-💭 [[NETCore] ASP.NET Core 3.0 Worker Service 搭配 Coravel 建立排程服務](https://marcus116.blogspot.com/2019/09/netcore-aspnet-core-30-worker-service-with-coravel.html)
+💭 [\[NETCore\] ASP.NET Core 3.0 Worker Service 搭配 Coravel 建立排程服務](https://marcus116.blogspot.com/2019/09/netcore-aspnet-core-30-worker-service-with-coravel.html)
 
 ## 結尾
 
