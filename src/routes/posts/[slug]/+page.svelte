@@ -141,18 +141,18 @@
                                 <span class="flex items-center gap-2 text-muted-foreground">
                                     <Calendar class="h-3.5 w-3.5" /> 發佈時間
                                 </span>
-                                <span class="block font-medium text-foreground"
-                                    >{data.meta.date}</span
-                                >
+                                <span class="block font-medium text-foreground">
+                                    {data.meta.date}
+                                </span>
                             </div>
                             {#if data.meta.readingTime}
                                 <div class="space-y-1">
                                     <span class="flex items-center gap-2 text-muted-foreground">
                                         <Clock class="h-3.5 w-3.5" /> 閱讀時間
                                     </span>
-                                    <span class="block font-medium text-foreground"
-                                        >{data.meta.readingTime} 分鐘</span
-                                    >
+                                    <span class="block font-medium text-foreground">
+                                        {data.meta.readingTime} 分鐘
+                                    </span>
                                 </div>
                             {/if}
                             <div class="space-y-1">

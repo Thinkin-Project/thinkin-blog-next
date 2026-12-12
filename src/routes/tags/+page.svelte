@@ -46,8 +46,9 @@
                     {tag.name}
                     <span
                         class="text-xs text-muted-foreground transition-colors group-hover:text-accent-foreground"
-                        >{tag.postCount}</span
                     >
+                        {tag.postCount}
+                    </span>
                 </a>
             {/each}
         </section>
