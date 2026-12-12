@@ -1,0 +1,13 @@
+# 文字檔一律以 LF 存放與簽出，不受本機 core.autocrlf 影響
+* text=auto eol=lf
+
+# 圖片與字型為二進位檔，不做換行轉換與文字 diff
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.avif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
