@@ -11,8 +11,9 @@
         {firstPart}
         <span
             class="bg-linear-to-r from-blue-400 via-purple-500 to-pink-500 bg-clip-text text-transparent"
-            >{secondPart}</span
         >
+            {secondPart}
+        </span>
     </h1>
     <div class="max-w-2xl space-y-6">
         <p class="text-xl leading-relaxed font-light text-muted-foreground md:text-2xl">
