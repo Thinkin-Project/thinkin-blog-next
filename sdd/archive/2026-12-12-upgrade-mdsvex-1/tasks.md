@@ -5,7 +5,7 @@
 - [x] 改寫閱讀時間 plugin，讀取端合併 `plugin_data`，更新測試
 - [x] 使用者審閱 `md-changes.patch` 後套用（`git apply sdd/upgrade-mdsvex-1/md-changes.patch`）
 - [x] 比對升級前後的 HTML：內文、換行、標題 id 與目錄錨點、圖片、連結、程式碼區塊、閱讀時間
-- [ ] 驗證 `check`、`lint`、`test`、`build` 與 Vercel preview
+- [x] 驗證 `check`、`lint`、`test`、`build` 與 Vercel preview
 
 ## 試跑結果（2026-12-12，mdsvex 1.2.0，55 頁比對）
 
@@ -27,6 +27,12 @@
 **更正（第三輪）**：反斜線不是 `mdsvex` 1.x 的 bug。原始檔寫的就是 `\\`，0.12.8 的 highlighter（`{@html}` template literal）會吃掉一層反斜線；1.x 依原文顯示。把 `herdr-first-month-agent-workflow`、`mailkit-smtp-tls-connection-modes` 共 5 行改回單一 `\` 後，只剩 `net-core-3-to-implement-worker-service` 有差異，且新版才是正確的。這 5 行必須與升級一起改，先改會讓目前的站台少掉反斜線。
 
 **結論**：已知阻礙都有解法。待處理：`<center>` 樣式、閱讀時間移植、版面與深色模式確認。
+
+### 最終結果
+
+已套用 `.md` 修改（中括號跳脫 6 行、行尾 `\` 13 行、反斜線 5 行），正式專案的 `check`、`lint`、`test`、`build` 通過。使用者於 Vercel preview 驗收通過。
+
+之後寫文章：換行用行尾 `\`（兩個空白無效）、單一 `*文字*` 是粗體、連結標題的中括號需跳脫。
 
 ## 驗收條件
 
