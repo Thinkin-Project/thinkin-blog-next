@@ -1,8 +1,8 @@
 - [x] 以 `npx npm-check-updates -u --reject mdsvex,typescript` 更新版本，執行 `pnpm install`
 - [x] 執行 `pnpm run format`，套用新版格式化結果
 - [x] 驗證 `check`、`lint`、`test`、`build`
-- [ ] 確認 Vercel preview deployment 建置成功
-- [ ] 在 preview 上檢查首頁標題、主題切換鈕、文章頁日期與閱讀時間、標籤頁數量、按鈕樣式
+- [x] 確認 Vercel preview deployment 建置成功
+- [x] 在 preview 上檢查首頁標題、主題切換鈕、文章頁日期與閱讀時間、標籤頁數量、按鈕樣式
 
 ## 驗收條件
 
