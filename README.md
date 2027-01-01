@@ -291,4 +291,4 @@ authors: ['neil-tsai']
 
 ---
 
-Copyright © 2026 Neil Tsai. All Rights Reserved.
+Copyright © 2027 Neil Tsai. All Rights Reserved.
