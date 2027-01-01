@@ -33,9 +33,13 @@
     onclick={copyToClipboard}
     title={status === 'success' ? '已複製' : status === 'error' ? '複製失敗' : '複製原始碼'}
     aria-label={status === 'success' ? '已複製' : status === 'error' ? '複製失敗' : '複製原始碼'}
-    class="code-copy-button"
-    class:code-copy-button-success={status === 'success'}
-    class:code-copy-button-error={status === 'error'}
+    class={[
+        'code-copy-button',
+        {
+            'code-copy-button-success': status === 'success',
+            'code-copy-button-error': status === 'error'
+        }
+    ]}
 >
     {#if status === 'success'}
         <Check size={14} class="animate-in duration-300 zoom-in" />

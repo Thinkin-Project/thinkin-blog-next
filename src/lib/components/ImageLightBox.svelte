@@ -15,7 +15,7 @@
     }
 </script>
 
-<svelte:window on:click={handleGlobalClick} />
+<svelte:window onclick={handleGlobalClick} />
 
 <Dialog.Root open={lightboxState.isOpen} onOpenChange={(open) => !open && closeLightbox()}>
     <Dialog.Content
